@@ -1,0 +1,14 @@
+export const PRICES = {
+  MIXTAPE_A: "price_1Sb5V4LBVr6Z8VilOjG9lPxb",
+  MIXTAPE_B: "price_1Sb5b1LBVr6Z8VilRm8RB9wb",
+  MIXTAPE_C: "price_1Sb5cDLBVr6Z8VilJ2tfRFuy",
+  TSHIRT: "price_1Sb5cwLBVr6Z8VilI3sDNQ3H",
+  HOODIE: "price_1Sb5dnLBVr6Z8VilSFI7BfBQ",
+  PREMIUM_HOODIE: "price_1Sb5ebLBVr6Z8VilFFu6R464",
+  POSTER: "price_1Sb5fXLBVr6Z8VilCdJ4yz0V",
+  STICKER: "price_1Sb5gMLBVr6Z8VilNkE5BKCP",
+  HOMEPAGE_POST: "price_1Sb5r1LBVr6Z8VilAxSpGqSz",
+  INTERVIEW: "price_1Sb5tfLBVr6Z8VilbrHccuhY",
+  SPOTLIGHT: "price_1Sb5yFLBVr6Z8VilPEeHDrFo",
+  ROTATION: "price_1Sb62NLBVr6Z8Vil8nJZXv2g"
+};

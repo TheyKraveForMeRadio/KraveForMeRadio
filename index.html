@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>They Krave For Me Radio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site-bg">
+
+<header class="site-header">
+  <div class="header-left">
+    <img src="assets/header-logo.png" alt="They Krave Logo" class="header-logo header-logo-el" />
+    <div>
+      <h1 class="site-title">They Krave For Me Radio</h1>
+      <p class="site-sub">Full Pro FX Pack • Live 24/7</p>
+    </div>
+  </div>
+
+  <div class="mini-player upgraded" aria-hidden="false">
+    <div class="mini-player-left">
+      <span class="np-label">NOW PLAYING:</span>
+      <span id="np-text">Loading…</span>
+    </div>
+    <div class="mini-player-bars upgraded-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button class="open-floating-player neon-btn" onclick="toggleFloatingPlayer()">▶ Player</button>
+  </div>
+</header>
+
+<div class="watermark">KRAVE</div>
+
+<main class="main">
+  <section class="hero">
+    <div class="hero-left">
+      <h2>Turning up the city — they krave the vibe.</h2>
+      <p>Live shows, exclusive mixtapes, and the hottest artists. Neon visuals, floating player, and a store ready for Stripe.</p>
+      <div class="cta">
+        <button onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})" class="btn">Shop Mixtapes</button>
+        <button onclick="document.getElementById('artists').scrollIntoView({behavior:'smooth'})" class="btn alt">Artist Spotlight</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="live365-wrapper">
+        <iframe src="https://live365.com/embeds/v1/player/a71526?s=md&m=dark&c=mp3" allow="autoplay" class="live365-player"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="djs" class="section">
+    <h3>Meet the DJs</h3>
+    <div class="card-grid">
+      <div class="card card-neon-strong"><img src="assets/dj1.png" alt=""><h4>DJ KRAVE</h4><p>Head curator. Viral drops and late-night blends.</p></div>
+      <div class="card card-neon-strong"><img src="assets/dj2.png" alt=""><h4>DJ Johnny Steelo</h4><p>Club banger selector & hype maestro.</p></div>
+    </div>
+  </section>
+
+  <section id="artists" class="section">
+    <h3>Artist Spotlight</h3>
+    <div class="card-grid">
+      <div class="card"><img src="assets/lt_slime.png" alt=""><h4>LT Slime</h4></div>
+      <div class="card"><img src="assets/kargo_ken.png" alt=""><h4>Kargo Ken</h4></div>
+      <div class="card"><img src="assets/savage_butta.png" alt=""><h4>Savage Butta</h4></div>
+    </div>
+  </section>
+
+  <!-- Artist Submission Form (Netlify Forms) -->
+  <section id="artist-submit" class="section">
+    <h3>Artist Submission</h3>
+    <form name="artist-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+      <input type="hidden" name="form-name" value="artist-submission" />
+      <p style="display:none"><label>Don’t fill: <input name="bot-field" /></label></p>
+      <div class="form-row">
+        <label>Artist Name<input type="text" name="artist_name" required></label>
+      </div>
+      <div class="form-row">
+        <label>Email<input type="email" name="email" required></label>
+      </div>
+      <div class="form-row">
+        <label>Message<textarea name="message" rows="4"></textarea></label>
+      </div>
+      <div class="form-row">
+        <label>Upload Track (optional)<input type="file" name="track" /></label>
+      </div>
+      <div class="form-row">
+        <button type="submit" class="buy-btn">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="artists" class="section">
+    <h3>Artist Spotlight (More)</h3>
+    <div class="card-grid">
+      <div class="card"><h4>Featured Interview</h4></div>
+      <div class="card"><h4>Exclusive Freestyle</h4></div>
+    </div>
+  </section>
+
+  <section id="store" class="section">
+    <h3>Mixtape Store</h3>
+    <div class="store-grid" id="storeGrid"></div>
+  </section>
+
+  <section id="merch" class="section">
+    <h3>Merch</h3>
+    <div class="store-grid" id="merchGrid"></div>
+  </section>
+
+  <section id="services" class="section">
+    <h3>Services</h3>
+    <div class="store-grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="news" class="section">
+    <h3>News</h3>
+    <div class="news-grid">
+      <article class="news-card"><h4>KRAVE Spotlight</h4><p>Latest show highlights and interviews.</p></article>
+      <article class="news-card"><h4>Mixtape Drop</h4><p>Stay tuned for release dates.</p></article>
+    </div>
+  </section>
+</main>
+
+<div id="floating-player" class="floating-player upgraded">
+  <div class="fp-header">
+    <span>TKFM Live Player</span>
+    <button onclick="toggleFloatingPlayer()">✕</button>
+  </div>
+
+  <div class="fp-glow-ring"></div>
+
+  <div class="player-content">
+    <iframe src="https://live365.com/embeds/v1/player/a71526?s=md&m=dark&c=mp3" allow="autoplay" class="fp-iframe"></iframe>
+    <div class="hologram-crown"></div>
+    <div class="shockwave" id="shockwave"></div>
+    <div class="eq-bars" id="eqBars"></div>
+  </div>
+</div>
+<div id="fp-backdrop"></div>
+
+<canvas id="starfield"></canvas>
+<div class="laser-grid"></div>
+<div id="fog-layer" class="fog-layer"></div>
+<div id="fog-layer-2" class="fog-layer-2"></div>
+<div id="particles"></div>
+<div id="turboParticles"></div>
+<div id="trailLayer"></div>
+<div id="ufoFX"></div>
+<div id="hexFX"></div>
+
+<div class="theme-switcher">
+  <button onclick="setTheme('plasma')">Plasma</button>
+  <button onclick="setTheme('cyber')">Cyber</button>
+  <button onclick="setTheme('ice')">Ice</button>
+  <button onclick="setTheme('miami')">Miami</button>
+  <button onclick="setTheme('chrome')">Chrome</button>
+</div>
+
+<script src="js/storeData.js" type="module"></script>
+<script src="js/main.js" type="module"></script>
+</body>
+</html>
